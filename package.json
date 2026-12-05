@@ -1,0 +1,26 @@
+{
+  "name": "capechain-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CapeChain Blockchain — Production-quality showcase PoW blockchain, P2P node, and 3D explorer by CapeChain Labs",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @capechain/node --filter @capechain/web dev",
+    "dev:node": "pnpm --filter @capechain/node dev",
+    "dev:web": "pnpm --filter @capechain/web dev",
+    "build": "pnpm --filter @capechain/chain build && pnpm --filter @capechain/node build && pnpm --filter @capechain/web build",
+    "test": "pnpm --filter @capechain/chain test",
+    "seed": "pnpm --filter @capechain/node seed",
+    "demo": "node scripts/demo-60s.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}
