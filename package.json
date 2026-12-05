@@ -2,6 +2,7 @@
   "name": "capechain-monorepo",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.8.1",
   "description": "CapeChain Blockchain — Production-quality showcase PoW blockchain, P2P node, and 3D explorer by CapeChain Labs",
   "scripts": {
     "dev": "pnpm --parallel --filter @capechain/node --filter @capechain/web dev",
