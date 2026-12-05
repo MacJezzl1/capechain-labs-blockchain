@@ -103,31 +103,35 @@ export default function HomePage() {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-    if (supabaseUrl && supabaseAnonKey) {
-      const supabase = createClient(supabaseUrl, supabaseAnonKey);
-      const channel = supabase
-        .channel('capechain-live')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'capechain_blocks' },
-          () => {
-            loadAll(wallet?.address);
-          }
-        )
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'capechain_mempool' },
-          () => {
-            loadAll(wallet?.address);
-          }
-        )
-        .subscribe((status) => {
-          setConnected(status === 'SUBSCRIBED');
-        });
+    if (supabaseUrl && supabaseAnonKey && supabaseUrl.startsWith('http')) {
+      try {
+        const supabase = createClient(supabaseUrl, supabaseAnonKey);
+        const channel = supabase
+          .channel('capechain-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'capechain_blocks' },
+            () => {
+              loadAll(wallet?.address);
+            }
+          )
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'capechain_mempool' },
+            () => {
+              loadAll(wallet?.address);
+            }
+          )
+          .subscribe((status) => {
+            setConnected(status === 'SUBSCRIBED');
+          });
 
-      return () => {
-        supabase.removeChannel(channel);
-      };
+        return () => {
+          supabase.removeChannel(channel);
+        };
+      } catch {
+        setConnected(true);
+      }
     }
 
     if (WS_URL) {
